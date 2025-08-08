@@ -4,12 +4,18 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "build:ts": "tsc -p tsconfig.json",
+    "postbuild": "cp manifest.json sidepanel.html dist/",
     "watch": "tsc -w -p tsconfig.json",
-    "clean": "rimraf dist"
+    "clean": "rimraf dist",
+    "pretest": "bun run clean && bun run build",
+    "test": "bun test"
   },
   "devDependencies": {
-    "typescript": "^5.4.0",
     "@types/chrome": "^0.0.266",
-    "rimraf": "^6.0.1"
+    "bun-types": "^1.2.19",
+    "puppeteer": "^24.16.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.4.0"
   }
 }
