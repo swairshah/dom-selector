@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DOM Selector</title>
+    <style>
+      :root { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+      body { margin: 0; padding: 0; background: #0b0c0e; color: #e5e7eb; }
+      .wrap { padding: 14px; display: grid; gap: 12px; }
+      header { font-weight: 600; font-size: 14px; color: #d1d5db; letter-spacing: 0.2px; }
+      .card { background: #121418; border: 1px solid #1f2937; border-radius: 12px; padding: 12px; }
+      button {
+        appearance: none; border: 1px solid #2b3441; background: #111827; color: #e5e7eb;
+        padding: 8px 10px; border-radius: 10px; font-size: 12px; cursor: pointer;
+      }
+      button:hover { border-color: #3c4a5d; }
+      button.active { background: #0f172a; border-color: #6b7280; }
+      .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .muted { color: #94a3b8; font-size: 12px; }
+      .small { font-size: 11px; line-height: 1.35; color: #9ca3af; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .field { display: grid; gap: 6px; }
+      .label { font-size: 11px; color: #cbd5e1; }
+      .pill { border: 1px dashed #334155; border-radius: 10px; padding: 8px; background: #0b1220; }
+      .footer { font-size: 11px; color: #64748b; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>DOM Depth Highlighter</header>
+      <div class="card">
+        <div class="row">
+          <button id="toggle">Start selection</button>
+          <button id="clear">Clear selected</button>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <div class="label">Template element</div>
+          <div id="template" class="pill small mono">None</div>
+        </div>
+      </div>
+      <div class="small footer">
+        Hover: red box = hovered element; yellow boxes = all elements at the same DOM depth.<br/>
+        Click any element while selection is active to set it as the template.
+      </div>
+    </div>
+    <script type="module" src="dist/panel.js"></script>
+  </body>
+</html>
